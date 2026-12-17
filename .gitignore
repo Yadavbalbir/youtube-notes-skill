@@ -1,0 +1,4 @@
+youtube-notes/
+__pycache__/
+*.pyc
+.DS_Store
