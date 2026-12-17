@@ -64,7 +64,7 @@ def main():
         with open(notes_path, encoding="utf-8") as f:
             notes = f.read()
         if not notes.startswith("# "):
-            problems.append("notes.md: first line must be '# <lecture title>'")
+            problems.append("notes.md: first line must be '# <video title>'")
         for heading in ("## Summary", "## Contents", "## Quick revision"):
             if heading not in notes:
                 problems.append("notes.md: missing the '%s' section" % heading)
@@ -78,7 +78,7 @@ def main():
                 check_link(label, url, meta, "notes.md", problems)
             want = max(3, int(minutes / 4))
             if links < want:
-                problems.append("notes.md: only %d timestamp links; a %d-minute lecture needs at least %d"
+                problems.append("notes.md: only %d timestamp links; a %d-minute video needs at least %d"
                                 % (links, minutes, want))
         else:
             links = len(re.findall(r"\[(?:\d{1,2}:)?\d{1,2}:\d{2}\]", notes))
@@ -92,7 +92,7 @@ def main():
                 problems.append("notes.md diagram %d: %s (see templates/diagrams.md)" % (n, e))
         if minutes > 10 and not blocks:
             problems.append("notes.md: no diagrams. Add at least one ```diagram block for a structure, process "
-                            "or comparison the lecture explains (see templates/diagrams.md)")
+                            "or comparison the video explains (see templates/diagrams.md)")
         if "[?]" in notes:
             print("note: notes.md has [?] marks where the captions were unclear (fine, just tell the user)")
 

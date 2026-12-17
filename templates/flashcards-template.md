@@ -1,4 +1,4 @@
-# Flashcards: <Lecture title>
+# Flashcards: <Video title>
 
 Q: <One clear question?>
 A: <A short answer, one to three sentences.> [04:12](https://www.youtube.com/watch?v=VIDEO_ID&t=252s)

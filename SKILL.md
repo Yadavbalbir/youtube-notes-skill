@@ -1,6 +1,6 @@
 ---
 name: youtube-notes-skill
-description: Turn a YouTube lecture or video into handwritten-style notes with hand-drawn diagrams, clickable timestamps and flashcards, as a PDF and an HTML page. Use whenever the user sends a YouTube link (youtube.com or youtu.be) and wants notes, a summary, revision material or flashcards, or just pastes a lecture link.
+description: Turn any YouTube video (lecture, tutorial, talk, podcast) into handwritten-style notes with hand-drawn diagrams, clickable timestamps and flashcards, as a PDF and an HTML page. Use whenever the user sends a YouTube link (youtube.com or youtu.be) and wants notes, a summary, revision material or flashcards, or just pastes a YouTube link.
 ---
 
 # YouTube notes

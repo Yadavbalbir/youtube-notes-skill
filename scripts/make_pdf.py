@@ -476,7 +476,7 @@ def build_html(folder):
     photo = ""
     if vid:
         photo = ('<a class="polaroid" href="%s"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" '
-                 'onerror="this.closest(\'.polaroid\').style.display=\'none\'"><span>watch the lecture</span></a>'
+                 'onerror="this.closest(\'.polaroid\').style.display=\'none\'"><span>watch the video</span></a>'
                  % (html.escape(url, quote=True), html.escape(vid)))
     kicker = "my notes" + (" · " + html.escape(meta["channel"]) if meta.get("channel") else "")
     out.append('<header class="top"><div><span class="kicker">%s</span><h1>%s</h1><div class="squiggle"></div>'

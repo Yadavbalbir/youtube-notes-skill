@@ -1,7 +1,7 @@
 # Diagrams and sticky notes
 
 `make_pdf.py` draws these as hand-drawn sketches in `notes.html` and `notes.pdf`.
-Write them inside `notes.md`. Build every diagram only from what the lecture says or draws.
+Write them inside `notes.md`. Build every diagram only from what the video says or draws.
 
 ## Diagrams
 

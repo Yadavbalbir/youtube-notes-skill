@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch a YouTube lecture's captions and split them into timestamped parts.
+"""Fetch a YouTube video's captions and split them into timestamped parts.
 
 Usage:
   python3 fetch_transcript.py "<VIDEO_LINK>" [--out DIR] [--lang CODE]
@@ -234,7 +234,7 @@ def main():
     ap.add_argument("--lang", help="caption language to prefer, e.g. en or hi")
     ap.add_argument("--from-file", help="use a transcript pasted from YouTube's 'Show transcript' panel")
     ap.add_argument("--url", dest="url_opt", help="video link to use with --from-file")
-    ap.add_argument("--title", help="lecture title to use with --from-file")
+    ap.add_argument("--title", help="video title to use with --from-file")
     args = ap.parse_args()
     url = args.url or args.url_opt
 
@@ -286,10 +286,10 @@ def main():
                     caption_language=code)
 
     vid = meta["video_id"]
-    meta["title"] = meta["title"] or "Lecture"
+    meta["title"] = meta["title"] or "Video"
     meta["link_pattern"] = ("https://www.youtube.com/watch?v=%s&t={seconds}s" % vid) if vid else ""
     meta["duration"] = hms(meta["duration_seconds"])
-    out_dir = args.out or os.path.join("youtube-notes", slugify(meta["title"], vid or "lecture"))
+    out_dir = args.out or os.path.join("youtube-notes", slugify(meta["title"], vid or "video"))
     os.makedirs(out_dir, exist_ok=True)
     meta["parts"] = write_parts(to_blocks(entries), out_dir)
     meta["gaps"] = find_gaps(entries, meta["duration_seconds"])
