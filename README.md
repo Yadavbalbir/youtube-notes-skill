@@ -16,6 +16,7 @@ That's it. You get a folder `youtube-notes/<video-title>/` with:
 
 - `notes.md`: summary, contents, topic-wise notes with clickable timestamps, key terms and a quick-revision list.
 - `flashcards.txt`: in Anki, File → Import → choose this file → Import.
+- `transcript/` and `meta.json`: the captions the notes were made from.
 
 After that, ask Claude anything about the lecture. It answers from the transcript, with timestamps.
 
@@ -41,6 +42,7 @@ git clone --depth 1 https://github.com/Yadavbalbir/youtube-notes-skill .youtube-
 
 If `.youtube-notes-skill` already exists, run `git -C .youtube-notes-skill pull` instead.
 Then read `.youtube-notes-skill/AGENTS.md` and follow every step in order.
+Both scripts are short Python files that use only the standard library, so they're quick to review first.
 
 ## What's inside
 

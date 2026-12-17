@@ -86,7 +86,8 @@ three fields separated by a TAB: `question<TAB>answer<TAB>tag`. The first lines 
 #tags column:3
 ```
 
-- Make about one card per 5 minutes of lecture, between 10 and 60 cards, unless the user asks for a number.
+- If the user asks for a number of cards, make exactly that many. Otherwise make about one card per
+  5 minutes of lecture, between 10 and 60.
 - Front: one clear question. Back: a short answer (1 to 3 lines; use `<br>` for line breaks, never a real
   newline or TAB inside a field), then `<br>` and the moment it's taught:
   `<a href="https://www.youtube.com/watch?v=VIDEO_ID&t=760s">12:40</a>`.
@@ -96,7 +97,7 @@ three fields separated by a TAB: `question<TAB>answer<TAB>tag`. The first lines 
 ## 6. Check your work
 
 ```
-python3 TOOL/scripts/check_output.py youtube-notes/<video-title>
+python3 TOOL/scripts/check_output.py <the folder fetch_transcript.py printed>
 ```
 
 Fix every problem it prints and run it again until it prints `OK`.
@@ -110,4 +111,5 @@ Keep it short:
   The note type is Basic, and Front and Back are already set. Click Import;
 - to open `notes.md` with any Markdown preview (VS Code, Obsidian) so the timestamps are clickable;
 - if the captions were auto-generated, say so, and mention any `[?]` spots and any gaps;
-- that they can ask you questions about the lecture now, and you'll answer from the transcript with timestamps.
+- that they can ask you questions about the lecture now, and you'll answer from the transcript with timestamps;
+- that the `.youtube-notes-skill` folder (the tool) can be deleted, or kept for the next video.
