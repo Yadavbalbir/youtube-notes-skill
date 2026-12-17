@@ -1,7 +1,7 @@
 # youtube-notes-skill
 
 Turn any YouTube lecture into **topic-wise notes**, where every point links to the exact moment
-in the video, and **flashcards** that import straight into Anki.
+in the video, and **flashcards**, all in one PDF you can read, print or share. No other app needed.
 
 ## How to use
 
@@ -14,13 +14,16 @@ Use https://github.com/Yadavbalbir/youtube-notes-skill
 
 That's it. You get a folder `youtube-notes/<video-title>/` with:
 
-- `notes.md`: summary, contents, topic-wise notes with clickable timestamps, key terms and a quick-revision list.
-- `flashcards.txt`: in Anki, File → Import → choose this file → Import.
+- `notes.pdf`: summary, contents, topic-wise notes with clickable timestamps, key terms, a quick-revision
+  list, and flashcards on a fold-to-test page.
+- `notes.html`: the same notes, with flashcards you tap to reveal (works on your phone too).
+- `notes.md` and `flashcards.md`: the plain-text versions.
 - `transcript/` and `meta.json`: the captions the notes were made from.
 
 After that, ask Claude anything about the lecture. It answers from the transcript, with timestamps.
 
-**Needs:** Claude Code, Python 3, and [yt-dlp](https://github.com/yt-dlp/yt-dlp). Claude installs yt-dlp if it's missing, with your OK.
+**Needs:** Claude Code, Python 3, [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Claude installs it if it's missing, with your OK),
+and Chrome, Edge or Brave for the PDF (without one you still get `notes.html`: print it to PDF from any browser).
 It works on videos that have captions (most lectures have auto-generated ones). No captions?
 Copy the text from YouTube's "Show transcript" panel and give that to Claude instead.
 
@@ -48,8 +51,9 @@ Both scripts are short Python files that use only the standard library, so they'
 
 - `AGENTS.md`: the steps the agent follows (`SKILL.md` points to it).
 - `scripts/fetch_transcript.py`: reads the captions with yt-dlp and splits them into timestamped parts.
-- `scripts/check_output.py`: checks that every timestamp is real and that the flashcards will import.
-- `templates/notes-template.md`: the notes layout.
+- `scripts/check_output.py`: checks that every timestamp is real and every card is complete.
+- `scripts/make_pdf.py`: builds `notes.html` and prints `notes.pdf`.
+- `templates/`: the notes and flashcards layouts.
 
 Notes are made from the video's captions. Auto-generated captions can mishear words, so spots
 that weren't clear are marked `[?]`.

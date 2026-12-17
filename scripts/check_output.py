@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check notes.md and flashcards.txt in a youtube-notes folder.
+"""Check notes.md and flashcards.md in a youtube-notes folder.
 
 Usage: python3 check_output.py youtube-notes/<video-title>
 Prints OK, or every problem it found (exit code 1). Fix them and run it again.
@@ -10,7 +10,6 @@ import re
 import sys
 
 LINK = re.compile(r"\[((?:\d{1,2}:)?\d{1,2}:\d{2})\]\((https?://[^)\s]+)\)")
-HREF = re.compile(r"<a href=\"(https?://[^\"]+)\">((?:\d{1,2}:)?\d{1,2}:\d{2})</a>")
 T_PARAM = re.compile(r"[?&]t=(\d+)s?\b")
 
 
@@ -84,55 +83,42 @@ def main():
         if "[?]" in notes:
             print("note: notes.md has [?] marks where the captions were unclear (fine, just tell the user)")
 
-    # flashcards.txt
-    cards_path = os.path.join(folder, "flashcards.txt")
+    # flashcards.md
+    cards_path = os.path.join(folder, "flashcards.md")
     cards = 0
     if not os.path.exists(cards_path):
-        problems.append("flashcards.txt is missing")
+        problems.append("flashcards.md is missing")
     else:
-        with open(cards_path, encoding="utf-8") as f:
-            lines = f.read().split("\n")
-        headers = [l for l in lines if l.startswith("#")]
-        for h in ("#separator:tab", "#html:true"):
-            if h not in headers:
-                problems.append("flashcards.txt: missing the header line '%s'" % h)
-        want_fields = (3,) if "#tags column:3" in headers else (2, 3)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from make_pdf import read_cards
+        found = read_cards(cards_path)
         seen = set()
-        body_started = False
-        for n, line in enumerate(lines, 1):
-            if not line.strip():
-                continue
-            if line.startswith("#"):
-                if body_started:
-                    problems.append("flashcards.txt line %d: header lines must all be at the top" % n)
-                continue
-            body_started = True
-            fields = line.split("\t")
-            if len(fields) not in want_fields:
-                problems.append("flashcards.txt line %d: needs question<TAB>answer<TAB>tag, found %d fields"
-                                % (n, len(fields)))
-                continue
-            front, back = fields[0].strip(), fields[1].strip()
-            if not front or not back:
-                problems.append("flashcards.txt line %d: empty front or back" % n)
-            if front.lower() in seen:
-                problems.append("flashcards.txt line %d: duplicate card '%s'" % (n, front[:60]))
-            seen.add(front.lower())
+        for n, card in enumerate(found, 1):
+            q, a = card["q"].strip(), card["a"].strip()
+            if q.lower() in seen:
+                problems.append("flashcards.md card %d: duplicate question '%s'" % (n, q[:60]))
+            seen.add(q.lower())
+            card_links = LINK.findall(a)
             if has_links:
-                for url, label in HREF.findall(line):
-                    check_link(label, url, meta, "flashcards.txt line %d" % n, problems)
-            if has_links and not HREF.search(back):
-                problems.append("flashcards.txt line %d: the answer needs a timestamp link" % n)
-            cards += 1
+                if not card_links:
+                    problems.append("flashcards.md card %d: the answer needs a timestamp link" % n)
+                for label, url in card_links:
+                    check_link(label, url, meta, "flashcards.md card %d" % n, problems)
+        cards = len(found)
+        with open(cards_path, encoding="utf-8") as f:
+            raw = f.read()
+        if raw.count("Q:") != cards:
+            problems.append("flashcards.md: %d 'Q:' lines but %d complete cards; every Q: needs an A:"
+                            % (raw.count("Q:"), cards))
         if cards < 5:
-            problems.append("flashcards.txt: only %d cards, make at least 5" % cards)
+            problems.append("flashcards.md: only %d cards, make at least 5" % cards)
 
     if problems:
         print("PROBLEMS (%d):" % len(problems))
         for p in problems:
             print("- " + p)
         sys.exit(1)
-    print("OK: notes.md has %d topic sections and %d timestamp links; flashcards.txt has %d cards."
+    print("OK: notes.md has %d topic sections and %d timestamp links; flashcards.md has %d cards."
           % (sections, links, cards))
 
 
