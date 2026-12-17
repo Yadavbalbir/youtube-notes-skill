@@ -243,7 +243,9 @@ def render_graph(spec, seed):
         rows.setdefault(level[n], []).append(n)
     depth = max(rows) + 1
     radius = {n: max(20, text_w(n, 18) / 2 + 8) for n in nodes}
-    gap_x, gap_y = 96, 92
+    rad_y = {n: min(radius[n] * .92, 26) for n in nodes}     # long names become flat ovals, not huge circles
+    widest = max(radius.values())
+    gap_x, gap_y = max(96, widest * 2 + 30), 92
     width_n = max(len(r) for r in rows.values())
     pos = {}
     for lv in sorted(rows):
@@ -256,14 +258,14 @@ def render_graph(spec, seed):
         span = (len(row) - 1) * gap_x
         for i, n in enumerate(row):
             pos[n] = ((width_n - 1) * gap_x / 2 - span / 2 + i * gap_x, lv * gap_y)
-    left_pad = 110 if bands else 50
+    left_pad = (110 if bands else 50) + max(0, widest - 30)
     if horizontal:
         pos = {n: (y, x) for n, (x, y) in pos.items()}
     xs = [p[0] for p in pos.values()]
     ys = [p[1] for p in pos.values()]
     ox, oy = left_pad - min(xs), 40 - min(ys)
     pos = {n: (x + ox, y + oy) for n, (x, y) in pos.items()}
-    W = int(max(x for x, _ in pos.values()) + 60)
+    W = int(max(x for x, _ in pos.values()) + max(60, widest + 40))
     H = int(max(y for _, y in pos.values()) + 46)
     pen = Pen(seed)
     if bands and not horizontal:
@@ -280,8 +282,10 @@ def render_graph(spec, seed):
         (x1, y1), (x2, y2) = pos[a], pos[b]
         d = math.hypot(x2 - x1, y2 - y1) or 1
         ux, uy = (x2 - x1) / d, (y2 - y1) / d
-        sx, sy = x1 + ux * (radius[a] + 3), y1 + uy * (radius[a] + 3)
-        ex, ey = x2 - ux * (radius[b] + 4), y2 - uy * (radius[b] + 4)
+        ra = 1 / math.sqrt((ux / radius[a]) ** 2 + (uy / rad_y[a]) ** 2)   # where the edge meets the oval
+        rb = 1 / math.sqrt((ux / radius[b]) ** 2 + (uy / rad_y[b]) ** 2)
+        sx, sy = x1 + ux * (ra + 3), y1 + uy * (ra + 3)
+        ex, ey = x2 - ux * (rb + 4), y2 - uy * (rb + 4)
         if directed:
             pen.arrow(sx, sy, ex, ey, INK, 2)
         else:
@@ -289,12 +293,12 @@ def render_graph(spec, seed):
     for n in nodes:
         x, y = pos[n]
         fill = FILLS.get(colors.get(n, ""), None) or (YELLOW if n in highlight else PAPER)
-        pen.ellipse(x, y, radius[n], radius[n] * .92, BLUE if n in highlight else INK, 2.2, fill)
+        pen.ellipse(x, y, radius[n], rad_y[n], BLUE if n in highlight else INK, 2.2, fill)
         pen.text(x, y + 1, n, 19, INK)
     for n in nodes:                      # labels last, with a paper halo, so no edge runs through them
         if n in labels:
             x, y = pos[n]
-            pen.text(x + radius[n] + 2, y - radius[n] - 2, labels[n], 21, ORANGE, "start", TITLE, 700, halo=True)
+            pen.text(x + radius[n] * .75 + 4, y - rad_y[n] - 6, labels[n], 21, ORANGE, "start", TITLE, 700, halo=True)
     return svg_wrap(pen, W, H, spec.get("caption"), spec.get("title"))
 
 
