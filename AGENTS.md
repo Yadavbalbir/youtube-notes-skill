@@ -51,6 +51,9 @@ or speech the captions missed). Don't guess what happens there. Add a line under
 If the teacher writes code or a formula on screen without reading it out, rebuild it only from what
 they say, and label it "put together from what the teacher says; the screen isn't in the captions".
 
+If large parts of the captions don't make sense (poor audio), say so in a "Caption quality" line under
+the summary, keep only what you can read with confidence, and tell the user at the end.
+
 Auto-generated captions mishear words. Fix a technical term only when the context makes it clear
 (for example "hash map" heard as "hash mop"). If you can't tell, keep it and add `[?]`.
 
@@ -86,7 +89,8 @@ A: The shortest-path distance from s to v, in edges. [46:52](https://www.youtube
 ```
 
 - If the user asks for a number of cards, make exactly that many. Otherwise make about one card per
-  5 minutes of lecture, between 10 and 60.
+  5 minutes of lecture, between 10 and 60. For a short video, or captions too unclear to trust, make fewer
+  (at least 5): never pad with cards the lecture doesn't support.
 - Question: one clear question on one line. Answer: 1 to 3 short sentences on one line, ending with the
   timestamp link of the moment it's taught (same format as in the notes).
 - Mix "what is", "why", "how does", "compare" and "what happens if" questions. No duplicates.
