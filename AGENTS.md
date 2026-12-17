@@ -1,6 +1,8 @@
 # Instructions for the AI agent
 
-The user gave you this repository and a YouTube lecture link. Turn the lecture into:
+The user gave you a YouTube lecture link, either with this repository or after installing it as a skill.
+(If they only asked you to install the skill, follow "If the user asks you to install this skill" in
+`README.md` instead.) Turn the lecture into:
 
 1. `notes.md`: topic-wise notes where every point links to the exact moment in the video.
 2. `flashcards.md`: question and answer cards for revision.

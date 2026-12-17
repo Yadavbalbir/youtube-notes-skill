@@ -5,12 +5,20 @@ in the video, and **flashcards**, all in one PDF you can read, print or share. N
 
 ## How to use
 
-Open [Claude Code](https://claude.com/claude-code) in any folder and paste this, with your lecture link:
+**Once:** open [Claude Code](https://claude.com/claude-code) and paste:
 
 ```
-Make notes and flashcards from this lecture: <VIDEO_LINK>
-Use https://github.com/Yadavbalbir/youtube-notes-skill
+Install this skill: https://github.com/Yadavbalbir/youtube-notes-skill
 ```
+
+**Then, for every lecture:** just give Claude the video link.
+
+```
+Make notes from this lecture: <VIDEO_LINK>
+```
+
+Don't want to install anything? Paste the lecture link and this repo's link together instead:
+`Make notes and flashcards from this lecture: <VIDEO_LINK> Use https://github.com/Yadavbalbir/youtube-notes-skill`
 
 That's it. You get a folder `youtube-notes/<video-title>/` with:
 
@@ -29,17 +37,28 @@ and Chrome, Edge or Brave for the PDF (without one you still get `notes.html`: p
 It works on videos that have captions (most lectures have auto-generated ones). No captions?
 Copy the text from YouTube's "Show transcript" panel and give that to Claude instead.
 
-### Prefer a skill? Install it once
-
-```
-npx skills add Yadavbalbir/youtube-notes-skill
-```
-
-Then just say "make notes from <VIDEO_LINK>".
-
 ## For the AI agent
 
-Clone this repository and follow its `AGENTS.md`:
+### If the user asks you to install this skill
+
+1. Clone it into the user's personal skills folder (create `~/.claude/skills` if it's missing):
+
+   ```
+   git clone --depth 1 https://github.com/Yadavbalbir/youtube-notes-skill ~/.claude/skills/youtube-notes-skill
+   ```
+
+   If that folder already exists, update it instead: `git -C ~/.claude/skills/youtube-notes-skill pull`.
+   On Windows the folder is `%USERPROFILE%\.claude\skills\youtube-notes-skill`.
+2. Do step 1 of `AGENTS.md` now (check yt-dlp, install it with the user's OK), so the first lecture
+   doesn't wait on it. Check that `python3 --version` works too.
+3. Tell the user it's installed, and that from now on they only need to send a YouTube lecture link.
+   Claude Code picks up a new skill in the same session; if it doesn't show up, run `/reload-skills`.
+
+When the user later sends a lecture link, the skill's `SKILL.md` sends you to `AGENTS.md` in that folder.
+
+### If the user gave you a lecture link and this repository
+
+Clone it into the current folder and follow its `AGENTS.md`:
 
 ```
 git clone --depth 1 https://github.com/Yadavbalbir/youtube-notes-skill .youtube-notes-skill
@@ -47,7 +66,8 @@ git clone --depth 1 https://github.com/Yadavbalbir/youtube-notes-skill .youtube-
 
 If `.youtube-notes-skill` already exists, run `git -C .youtube-notes-skill pull` instead.
 Then read `.youtube-notes-skill/AGENTS.md` and follow every step in order.
-Both scripts are short Python files that use only the standard library, so they're quick to review first.
+
+The scripts are short Python files that use only the standard library, so they're quick to review first.
 
 ## What's inside
 
