@@ -9,6 +9,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import diagrams  # noqa: E402
+
 LINK = re.compile(r"\[((?:\d{1,2}:)?\d{1,2}:\d{2})\]\((https?://[^)\s]+)\)")
 T_PARAM = re.compile(r"[?&]t=(\d+)s?\b")
 
@@ -54,6 +57,7 @@ def main():
     # notes.md
     notes_path = os.path.join(folder, "notes.md")
     links = sections = 0
+    blocks = []
     if not os.path.exists(notes_path):
         problems.append("notes.md is missing")
     else:
@@ -80,6 +84,15 @@ def main():
             links = len(re.findall(r"\[(?:\d{1,2}:)?\d{1,2}:\d{2}\]", notes))
             if links < 3:
                 problems.append("notes.md: add [hh:mm:ss] timestamps to the points")
+        blocks = re.findall(r"^```(?:diagram|dg)[ \t]*\n(.*?)^```", notes, re.M | re.S)
+        for n, block in enumerate(blocks, 1):
+            try:
+                diagrams.render(block)
+            except diagrams.DiagramError as e:
+                problems.append("notes.md diagram %d: %s (see templates/diagrams.md)" % (n, e))
+        if minutes > 10 and not blocks:
+            problems.append("notes.md: no diagrams. Add at least one ```diagram block for a structure, process "
+                            "or comparison the lecture explains (see templates/diagrams.md)")
         if "[?]" in notes:
             print("note: notes.md has [?] marks where the captions were unclear (fine, just tell the user)")
 
@@ -118,8 +131,8 @@ def main():
         for p in problems:
             print("- " + p)
         sys.exit(1)
-    print("OK: notes.md has %d topic sections and %d timestamp links; flashcards.md has %d cards."
-          % (sections, links, cards))
+    print("OK: notes.md has %d topic sections, %d timestamp links and %d diagrams; flashcards.md has %d cards."
+          % (sections, links, len(blocks) if os.path.exists(notes_path) else 0, cards))
 
 
 if __name__ == "__main__":

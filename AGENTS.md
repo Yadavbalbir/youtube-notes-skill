@@ -59,7 +59,8 @@ Auto-generated captions mishear words. Fix a technical term only when the contex
 
 ## 4. Write notes.md
 
-Write `notes.md` in the output folder, following `TOOL/templates/notes-template.md`:
+Write `notes.md` in the output folder, following `TOOL/templates/notes-template.md`
+(and `TOOL/templates/diagrams.md` for diagrams and sticky notes):
 
 - `# <lecture title>`, then the video link and the duration.
 - `## Summary`: 3 to 5 lines on what the lecture covers.
@@ -70,6 +71,17 @@ Write `notes.md` in the output folder, following `TOOL/templates/notes-template.
   The label and `t=` must be the same moment (12:40 = 760 seconds). Use `h:mm:ss` labels past one hour.
 - Keep definitions, formulas, steps and code from the lecture, in code blocks where it helps.
   Add worked examples the teacher gives.
+- Draw diagrams. Wherever the teacher draws or describes a structure (a graph, tree, array, queue,
+  stack), a process (the steps of an algorithm, a cycle, a pipeline) or a comparison (A vs B), add a
+  ```` ```diagram ```` block right after the points it illustrates. Aim for about one diagram for
+  every 2 or 3 topics, and at least one for any lecture over 10 minutes. The syntax for all types is
+  in `TOOL/templates/diagrams.md`. Use the teacher's own example (their node names, values, steps),
+  never a made-up one, and say what it shows in `caption:`.
+- Add sticky notes (`> **Tip:** ...`, `> **Mistake:** ...`, `> **Exam tip:** ...`, `> **Example:** ...`)
+  for things the teacher stresses: a warning, a common mistake, what comes in exams, a good analogy.
+  About one per topic at most, each ending with its timestamp link. Also in `TOOL/templates/diagrams.md`.
+- Mark the single most important phrase of a topic in `**bold**`: it prints as a yellow highlighter.
+  Don't overuse it.
 - `## Key terms`: each term with a one-line meaning.
 - `## Quick revision`: the 8 to 15 points to remember before an exam.
 
@@ -110,7 +122,7 @@ python3 TOOL/scripts/make_pdf.py <the folder>
 ```
 
 It writes `notes.html` and prints it to `notes.pdf` with Chrome, Edge, Chromium or Brave (headless, no window).
-The PDF has the notes, then the flashcards as a two-column page: fold it along the dashed line to test yourself.
+The notes look handwritten (notebook paper, hand-drawn diagrams, sticky notes). The PDF has the notes, then the flashcards as a two-column page: fold it along the dashed line to test yourself.
 If it says the PDF was not made, tell the user to open `notes.html` in their browser and use Print → Save as PDF.
 
 ## 8. Tell the user

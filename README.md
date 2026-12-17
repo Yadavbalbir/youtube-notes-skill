@@ -14,8 +14,10 @@ Use https://github.com/Yadavbalbir/youtube-notes-skill
 
 That's it. You get a folder `youtube-notes/<video-title>/` with:
 
-- `notes.pdf`: summary, contents, topic-wise notes with clickable timestamps, key terms, a quick-revision
-  list, and flashcards on a fold-to-test page.
+- `notes.pdf`: handwritten-style notes on notebook paper: summary, contents, topic-wise notes with
+  clickable timestamps, hand-drawn diagrams of what the teacher explains (graphs, trees, steps, arrays,
+  stacks, comparisons), sticky notes for tips and common mistakes, key terms, a quick-revision checklist,
+  and flashcards on a fold-to-test page.
 - `notes.html`: the same notes, with flashcards you tap to reveal (works on your phone too).
 - `notes.md` and `flashcards.md`: the plain-text versions.
 - `transcript/` and `meta.json`: the captions the notes were made from.
@@ -53,7 +55,9 @@ Both scripts are short Python files that use only the standard library, so they'
 - `scripts/fetch_transcript.py`: reads the captions with yt-dlp and splits them into timestamped parts.
 - `scripts/check_output.py`: checks that every timestamp is real and every card is complete.
 - `scripts/make_pdf.py`: builds `notes.html` and prints `notes.pdf`.
-- `templates/`: the notes and flashcards layouts.
+- `scripts/diagrams.py`: draws the hand-drawn diagrams (no libraries needed).
+- `templates/`: the notes and flashcards layouts, and `diagrams.md` (diagram and sticky-note syntax).
+- `assets/fonts/`: Kalam and Caveat handwriting fonts (SIL Open Font License, see `OFL.txt`).
 
 Notes are made from the video's captions. Auto-generated captions can mishear words, so spots
 that weren't clear are marked `[?]`.
